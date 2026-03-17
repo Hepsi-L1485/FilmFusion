@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Details</title>
+
+
+<!-- Favicon -->
+  <link rel="icon" href="https://cdn.dribbble.com/userupload/26383720/file/original-f9d1f8ef2958d7eb0b9004922d240d36.jpg?format=webp&resize=400x300&vertical=center" type="image/png">
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+  background: #000;
+  color: #fff;
+}
+
+.trailer-box {
+  position: relative;
+  max-width: 700px;
+  margin: auto;
+  cursor: pointer;
+}
+
+.trailer-box img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 60px;
+  color: white;
+  opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-black">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">
+      <img src="https://cdn.dribbble.com/userupload/26383720/file/original-f9d1f8ef2958d7eb0b9004922d240d36.jpg?format=webp&resize=400x300&vertical=center" 
+       alt="FilmFusion Logo" 
+       style="height:40px; width:60px; margin-right:1px; border-radius:8px;">FilmFusion
+    </a>
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-5">
+
+  <div class="row">
+    <div class="col-md-4">
+      <img id="movie-poster" class="img-fluid rounded">
+    </div>
+
+    <div class="col-md-8">
+      <h2 id="movie-title"></h2>
+      <p id="movie-rating"></p>
+      <h5 id="movie-release"></h5>
+
+      <h5 class="mt-4">Synopsis</h5>
+      <p id="movie-synopsis"></p>
+    </div>
+  </div>
+
+
+  <h4 class="mt-5 text-center">Trailer</h4>
+
+  <div class="trailer-box mt-3" id="trailer-box">
+    <img id="trailer-thumbnail">
+    <div class="play-btn">▶</div>
+  </div>
+
+  
+  <h3 class="mt-5 text-center">All Movies</h3>
+  <div class="row" id="all-movies"></div>
+
+</div>
+
+<script>
+const movies = {
+  "The Conjuring": {
+    poster: "https://m.media-amazon.com/images/I/81iqDclsd2L.jpg",
+    rating: "7.5",
+    release: "2013",
+    synopsis: "After moving into a secluded Rhode Island farmhouse, the Perron family experiences increasingly terrifying supernatural events. They seek the help of famous paranormal investigators Ed and Lorraine Warren, who uncover a malevolent spirit attached to the house. As the hauntings grow more intense and deadly, the Warrens race against time to stop the evil force, leading to a chilling confrontation that will forever haunt their lives.",
+    trailer: "https://www.youtube.com/watch?v=ejMMn0t58Lc"
+  },
+  "Alien": {
+    poster: "https://m.media-amazon.com/images/I/51D591fGoKL._AC_UF894,1000_QL80_.jpg",
+    rating: "6.6",
+    release: "2006",
+    synopsis: "A crew aboard the commercial spaceship Nostromo answers a distress signal from an unknown alien spacecraft, unknowingly bringing aboard a deadly creature. As the alien hunts them down, the remaining crew members must find a way to survive. Tension mounts as the terrifying alien becomes increasingly difficult to defeat.",
+    trailer: "https://www.youtube.com/watch?v=svnAD0TApb8"
+  },
+  "IT: Welcome to Derry": { 
+    poster: "https://alternativemovieposters.com/wp-content/uploads/2025/12/Bill-Foster_Derry.jpg",
+    rating: "7.3",
+    release: "2025",
+    synopsis: "Set in the 1960s, this prequel to Stephen King's IT dives deep into the origins of Pennywise the Dancing Clown. The town of Derry hides dark secrets, and as a group of young people begin to uncover the terrifying truth behind Pennywise, they must face their fears, uncover the truth about their cursed town, and survive an evil that has terrorized generations. With its sinister atmosphere, IT: Welcome to Derry will unravel the terrifying legacy that shaped the horrific entity.",
+    trailer: "https://www.youtube.com/watch?v=oKa6u7LT0qE"
+  },
+  "A Quiet Place": {
+    poster: "https://resizing.flixster.com/or3jxjzmcmu88rC-mcksfO642IU=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzNmYjhmOGMzLWU1YjctNGEyNS04OTJhLWY4YmIwMjNmZmFiMC53ZWJw",
+    rating: "7.5",
+    release: "2018",
+    synopsis: "In a post-apocalyptic world overrun by deadly, sound-sensitive creatures, a family struggles to survive in silence. Every sound could mean death. The Abbott family, led by parents Evelyn and Lee, have learned to live in total silence to avoid attracting the monsters' attention. But when Evelyn discovers she is pregnant, the stakes rise as the family must find a way to protect their newborn in a world where every sound brings the relentless creatures closer.",
+    trailer: "https://www.youtube.com/watch?v=WR7cc5t7tv8"
+  },
+  "Weapons": {
+    poster: "https://image.tmdb.org/t/p/original/mkju1739WExqE4sgC4MC8EIBgKQ.jpg",
+    rating: "7.4",
+    release: "2025",
+    synopsis: "When all but one child from the same classroom mysteriously vanish on the same night at exactly the same time, a community is left questioning who or what is behind their disappearance.",
+    trailer: "https://www.youtube.com/watch?v=OpThntO9ixc"
+  },
+  "Se7en": {
+    poster: "https://pbs.twimg.com/media/FyNDKDjXsAUm8d9.jpg",
+    rating: "8.6",
+    release: "1995-09-22",
+    synopsis: "Two detectives, Somerset and Mills, are called to investigate a series of brutal murders in a city gripped by crime. The killer, known as John Doe, is targeting victims based on the seven deadly sins. As the detectives delve deeper into the twisted mind of the murderer, they realize that the case is leading them to a shocking, chilling conclusion that will haunt them both forever. In a city where morality seems increasingly blurred, the detectives face the horrifying question of what justice truly means.",
+    trailer: "https://www.youtube.com/watch?v=KPOuJGkpblk"
+  },
+  "Wednesday": {
+    poster: "https://image.tmdb.org/t/p/original/36xXlhEpQqVVPuiZhfoQuaY4OlA.jpg",
+    rating: "8.1",
+    release: "2022-11-23",
+    synopsis: "Wednesday Addams, the sharp-witted and darkly cynical daughter of Morticia and Gomez, enrolls in Nevermore Academy. In this eccentric school for outcasts, she uncovers long-buried secrets about her family and begins investigating a supernatural mystery that haunts the town. As she faces terrifying threats, strange visions, and cryptic messages, Wednesday must harness her unique powers to uncover the truth and save those she loves from an ancient, evil force.",
+    trailer: "https://www.youtube.com/watch?v=Di310WS8zLk"
+  },
+  "Alice in Borderland": {
+    poster: "https://i.pinimg.com/originals/9b/d1/e1/9bd1e19456230ff13f6a34da90fb4f55.jpg",
+    rating: "8.1",
+    release: "2020",
+    synopsis: "Three friends find themselves transported to a dystopian Tokyo where they are forced to play deadly games for survival. As they navigate through a city filled with bizarre and perilous challenges, they discover that the game is connected to their darkest secrets and that escaping the twisted world may be impossible. Tensions rise as the group struggles to stay alive and uncover the mysteries behind the deadly world they are trapped in.",
+    trailer: "https://www.youtube.com/watch?v=49_44FFKZ1M"
+  },
+  "Rise of the Planet of the Apes": {
+    poster: "https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/riseoftheplanetoftheapes.png",
+    rating: "7.6",
+    release: "2003",
+    synopsis: "In a groundbreaking experiment to cure Alzheimer's, a scientist's genetically modified ape, Caesar, begins to evolve at an accelerated rate. As Caesar grows in intelligence and ability, a revolution begins to form, threatening the future of humanity. Amid rising tensions, Caesar leads a rebellion against his human captors, pushing the world into a new era where apes rule and mankind is on the brink of extinction.",
+    trailer: "https://www.youtube.com/watch?v=P1yKN0llkrY"
+  },
+  "From": {
+    poster: "https://image.tmdb.org/t/p/original/p4LsB6OTgDW3jResmtyJrry5Qkz.jpg",
+    rating: "7.4",
+    release: "2022-02-01",
+    synopsis: "The small town of From is cursed with an eerie and horrifying mystery. The residents are trapped within a dark, malevolent force that prevents them from escaping. As mysterious disappearances and supernatural events escalate, the inhabitants must unravel the deadly rules that bind them. They are forced to confront both their personal fears and a terrifying enemy that controls the town and its twisted fate.",
+    trailer: "https://www.youtube.com/watch?v=pDHqAj4eJcM"
+  },
+  "Coco": {
+    poster: "https://threepennypress.org/wp-content/uploads/2017/12/Coco_Vive_Tu_Momento_Poster.jpg",
+    rating: "8.4",
+    release: "2017-11-22",
+    synopsis: "Miguel, an aspiring musician, is determined to follow his dreams despite his family's mysterious ban on music. On Dia de los Muertos, Miguel embarks on a fantastical journey to the Land of the Dead, where he discovers a hidden family history and uncovers the truth behind the generations-old curse. Along the way, he befriends the charming trickster Hector and learns profound lessons about family, remembrance, and the power of music.",
+    trailer: "https://www.youtube.com/watch?v=xlnPHQ3TLX8"
+  },
+  "WALL-E": {
+    poster: "https://www.tallengestore.com/cdn/shop/products/WALL_E-HollywoodAnimationClassicMoviePoster_e1aa7d6e-de2c-4476-9793-e2c7dd74e6aa.jpg?v=1591603143",
+    rating: "8.4",
+    release: "2008-06-27",
+    synopsis: "In a future where Earth has been abandoned due to pollution and waste, WALL-E, a lonely garbage-collecting robot, continues to work tirelessly. However, when he discovers a tiny plant amidst the ruins, his journey takes a life-changing turn. He embarks on a space adventure that could save humanity. His quest leads him to the spaceship Axiom, where WALL-E uncovers an opportunity to restore Earth's ecosystem and reunite with humanity.",
+    trailer: "https://www.youtube.com/watch?v=CZ1CATNbXg0"
+  },
+  "The Secret Life of Pets": {
+    poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRN4LfOVqBJ2j_EEZKR5YoO-HjFmmq5Ou2Oh8ebPWBN-DhPrWh2iMtCBr1DZ-4sGx18EQ6l&s=10",
+    rating: "7.6",
+    release: "2016-07-08",
+    synopsis: "Max, a lovable Jack Russell Terrier, enjoys a calm life in New York City until his owner adopts a large and mischievous dog named Duke. As the two dogs bicker, they are unwittingly drawn into an adventure after they encounter a group of abandoned pets led by the rebellious bunny Snowball. Along the way, Max and Duke discover that the world beyond their apartment is much more chaotic—and much more fun—than they ever imagined.",
+    trailer: "https://www.youtube.com/watch?v=i-80SGWfEjM"
+  },
+  "Monsters, Inc.": {
+    poster: "https://m.media-amazon.com/images/I/61Ji7zcTzQS._AC_UF894,1000_QL80_.jpg",
+    rating: "8.1",
+    release: "2001-11-02",
+    synopsis: "Monsters, Inc. is the largest scare factory in the monster world. Monsters generate power by scaring children, but their lives are turned upside down when a little girl, Boo, accidentally enters their world. Sulley, the top scarer, and his best friend Mike must figure out how to return her to the human world before the factory's dark secrets are exposed. This heartwarming, hilarious adventure proves that even monsters have a soft side.",
+    trailer: "https://www.youtube.com/watch?v=CGbgaHoapFM"
+  },
+  "The Wild Robot": {
+    poster: "https://i.ebayimg.com/images/g/OpgAAOSw-P1nGkxr/s-l1600.webp",
+    rating: "7.5",
+    release: "2016-09-15",
+    synopsis: "In a remote, wild island, a robot named Roz unexpectedly awakens. With no memory of how she got there, Roz must learn to survive and interact with the animals around her. As she navigates the challenges of this new world, she discovers the complexities of nature, building relationships, and finding her own place in a world that doesn't yet understand her.",
+    trailer: "https://www.youtube.com/watch?v=67vbA5ZJdKQ"
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name");
+
+if (name && movies[name]) {
+  const movie = movies[name];
+
+  document.getElementById("movie-title").innerText = name;
+  document.getElementById("movie-rating").innerText = "⭐ " + movie.rating;
+
+  let year = movie.release;
+  if (year.includes("-")) {
+    year = new Date(year).getFullYear();
+  }
+  document.getElementById("movie-release").innerText = year;
+
+  document.getElementById("movie-synopsis").innerText = movie.synopsis;
+  document.getElementById("movie-poster").src = movie.poster;
+
+ 
+  const videoId = movie.trailer.split("v=")[1];
+  document.getElementById("trailer-thumbnail").src =
+    "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
+
+ 
+  document.getElementById("trailer-box").onclick = () => {
+    window.open(movie.trailer, "_blank");
+  };
+}
+
+
+const allMoviesContainer = document.getElementById("all-movies");
+
+for (const movieName in movies) {
+  const movie = movies[movieName];
+
+  const col = document.createElement("div");
+  col.className = "col-6 col-md-3 mb-4 text-center";
+
+  const img = document.createElement("img");
+  img.src = movie.poster;
+  img.alt = movieName;
+  img.className = "img-fluid rounded"; 
+  img.style.maxWidth = "100%";
+  img.style.height = "auto";
+  img.style.cursor = "pointer";
+
+  img.onclick = () => window.open(movie.trailer, "_blank");
+
+  const title = document.createElement("p");
+  title.innerText = movieName;
+  title.className = "mt-2";
+
+  col.appendChild(img);
+  col.appendChild(title);
+  allMoviesContainer.appendChild(col);
+}
+</script>
+
+</body>
+</html>

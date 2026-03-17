@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FilmFusion</title>
+
+<!-- Favicon -->
+  <link rel="icon" href="https://cdn.dribbble.com/userupload/26383720/file/original-f9d1f8ef2958d7eb0b9004922d240d36.jpg?format=webp&resize=400x300&vertical=center" type="image/png">
+
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-3" href="index.html">
+        <img src="https://cdn.dribbble.com/userupload/26383720/file/original-f9d1f8ef2958d7eb0b9004922d240d36.jpg?format=webp&resize=400x300&vertical=center" 
+       alt="FilmFusion Logo" 
+       style="height:40px; width:60px; margin-right:1px; border-radius:8px;">FilmFusion
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              >Genres</a
+            >
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="thriller.html">Thriller</a></li>
+              <li><a class="dropdown-item" href="horror.html">Horror</a></li>
+              <li><a class="dropdown-item" href="animation.html">Animation</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO CAROUSEL -->
+  <section class="hero-carousel container" style="margin-top: 100px;">
+    <div
+      id="movieCarousel"
+      class="carousel slide carousel-fade rounded shadow-lg"
+      data-bs-ride="carousel"
+    >
+      <div class="carousel-inner rounded overflow-hidden">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <img
+            src="https://occ-0-8407-2219.1.nflxso.net/dnm/api/v6/6AYY37jfdO6hpXcMjf9Yu5cnmO0/AAAABfyUCrqGyQQcdGKCMlCyhwVODazIoXc86LBBNl0CHxRUi2djKkZ5ymgUgoGdD-hujwxlrarS9m8thB_PcoFjpS-jxkvOXHUvNF9O.jpg?r=e4c"
+            class="d-block w-100"
+            alt="Sea Beast"
+          />
+          <div class="carousel-caption left-text glass-text">
+            <h5>Sea Beast</h5>
+            <p>A monster hunter and an adventurous girl join forces to challenge the myths about fearsome sea creatures. Their journey reveals the true nature of the beasts and tests courage and friendship.</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <img
+            src="https://miro.medium.com/1*GWXwg0bngFehinGkpj0W1w.jpeg"
+            class="d-block w-100"
+            alt="Death Whisperer"
+          />
+          <div class="carousel-caption left-text glass-text">
+            <h5>Death Whisperer</h5>
+            <p>In a remote village, a family is haunted by a mysterious spirit that targets their daughter, forcing them to confront terrifying supernatural forces. As dark secrets from the past surface, the family must navigate fear, danger, and the unknown to protect one another and survive the relentless haunting.</p>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <img
+            src="https://m.media-amazon.com/images/S/pv-target-images/0e40574d4094623bc604e44995aa63130e133c57b36e07f70ecedcea8be47d28._SX1080_FMjpg_.jpg"
+            class="d-block w-100"
+            alt="Hannibal"
+          />
+          <div class="carousel-caption left-text glass-text">
+            <h5>Hannibal</h5>
+            <p>Dr. Hannibal Lecter, the brilliant yet terrifying psychiatrist, manipulates events from the shadows while Clarice Starling races to stop him. As their deadly psychological game unfolds, the line between predator and prey blurs, revealing the chilling depth of obsession, cunning, and human darkness.</p>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="carousel-item">
+          <img
+            src="https://dnm.nflximg.net/api/v6/BvVbc2Wxr2w6QuoANoSpJKEIWjQ/AAAAQRfZbqCk5MTHHNUZBhjfq2jl1MGpBltoxZ8RHLCWP2EiQIfznQ7YeJeBclEhb18sql4pFHRW6g_htPfqUiwIU0x67xPadP3gbUmUVAviJ64uCwIXWgpBnOegJU3fN1keuoXAath7Wz6Eq2ju6OX0XYVkPL0.jpg?r=87c"
+            class="d-block w-100"
+            alt="Hellbound"
+          />
+          <div class="carousel-caption left-text glass-text">
+            <h5>Hellbound</h5>
+            <p>Supernatural beings appear to announce the imminent deaths of people, carrying out their terrifying judgments with brutal precision. Society is thrown into chaos as fear, fanaticism, and moral uncertainty take hold, forcing humanity to confront questions of justice, belief, and survival in a world governed by dread.</p>
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="carousel-item">
+          <img
+            src="https://scontent.fhyd10-2.fna.fbcdn.net/v/t39.30808-6/481176317_647837914384060_5651256575673715483_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=109&ccb=1-7&_nc_sid=2a1932&_nc_ohc=mSvjzcrerSsQ7kNvwHIfwgR&_nc_oc=Admf58xeTVXyHk3dDL3OelGfMVT47f2NjKQvn-eHFS4vHiERNf5_CA1KTbw69VuHfdg&_nc_zt=23&_nc_ht=scontent.fhyd10-2.fna&_nc_gid=bGFLBf0sU5oeAMxDcKvfLw&_nc_ss=8&oh=00_Afy74r5f8X5RSYfUp-1I20QcWPfnLcYPcDk6WYkDDMjP-g&oe=69BE060F"
+            class="d-block w-100"
+            alt="From"
+          />
+          <div class="carousel-caption left-text glass-text">
+            <h5>From</h5>
+            <p>A group of travelers becomes trapped in an eerie town that refuses to let them leave, where deadly creatures hunt each night. As they struggle to survive, uncovering the town’s dark supernatural secrets becomes a matter of life and death, testing trust, courage, and the will to endure.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#movieCarousel"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#movieCarousel"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-5 bg-dark text-white">
+    <div class="container">
+      <h2 class="text-center mb-4">Why FilmFusion?</h2>
+      <div class="row text-center">
+        <div class="col-md-4 mb-4">
+          <i class="bi bi-play-circle-fill fs-1 mb-2"></i>
+          <h5>Stream Anywhere</h5>
+          <p>Watch your favorite movies on any device, anytime.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <i class="bi bi-film fs-1 mb-2"></i>
+          <h5>Huge Library</h5>
+          <p>Thousands of movies and TV shows available at your fingertips.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <i class="bi bi-clock-history fs-1 mb-2"></i>
+          <h5>Watch Instantly</h5>
+          <p>No waiting, stream immediately with high quality.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  
+  <footer class="bg-black text-white text-center py-4">
+  
+  
+  <p class="mb-2 d-flex justify-content-center align-items-center">
+    © 2026 &nbsp;
+    
+    <img src="https://cdn.dribbble.com/userupload/26383720/file/original-f9d1f8ef2958d7eb0b9004922d240d36.jpg?format=webp&resize=400x300&vertical=center"
+         alt="FilmFusion Logo"
+         style="height:22px; width:22px; margin: 0 1px; border-radius:5px;">
+    
+    FilmFusion. All Rights Reserved.
+  </p>
+
+  <div class="mt-2">
+  <a href="#" class="me-3 fs-5 social-icon fb">
+    <i class="bi bi-facebook"></i>
+  </a>
+  <a href="#" class="me-3 fs-5 social-icon insta">
+    <i class="bi bi-instagram"></i>
+  </a>
+  <a href="#" class="fs-5 social-icon twitter">
+    <i class="bi bi-twitter"></i>
+  </a>
+</div>
+
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
